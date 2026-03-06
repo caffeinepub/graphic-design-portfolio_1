@@ -1,0 +1,171 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Cabinet Grotesk — Display headings */
+@font-face {
+  font-family: "Cabinet Grotesk";
+  src: url("/assets/fonts/CabinetGrotesk-Variable.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* General Sans — Body text */
+@font-face {
+  font-family: "General Sans";
+  src: url("/assets/fonts/GeneralSans-Variable.woff2") format("woff2");
+  font-weight: 200 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@layer base {
+  :root {
+    --radius: 0rem;
+
+    /* Core palette — near-black editorial dark theme */
+    --background: 0.1 0 0;
+    --foreground: 0.94 0.012 95;
+
+    /* Card: slightly lifted surface */
+    --card: 0.14 0 0;
+    --card-foreground: 0.94 0.012 95;
+
+    /* Popover */
+    --popover: 0.14 0 0;
+    --popover-foreground: 0.94 0.012 95;
+
+    /* Primary: warm amber/gold accent */
+    --primary: 0.78 0.17 78;
+    --primary-foreground: 0.1 0 0;
+
+    /* Secondary: dark surface lift */
+    --secondary: 0.18 0 0;
+    --secondary-foreground: 0.94 0.012 95;
+
+    /* Muted */
+    --muted: 0.16 0 0;
+    --muted-foreground: 0.55 0.01 95;
+
+    /* Accent: amber tint */
+    --accent: 0.78 0.17 78;
+    --accent-foreground: 0.1 0 0;
+
+    /* Destructive */
+    --destructive: 0.6 0.22 22;
+    --destructive-foreground: 0.94 0.012 95;
+
+    /* Border / Input */
+    --border: 0.22 0 0;
+    --input: 0.22 0 0;
+    --ring: 0.78 0.17 78;
+
+    /* Charts */
+    --chart-1: 0.78 0.17 78;
+    --chart-2: 0.65 0.14 65;
+    --chart-3: 0.5 0.1 60;
+    --chart-4: 0.4 0.08 55;
+    --chart-5: 0.3 0.06 50;
+
+    /* Sidebar */
+    --sidebar: 0.12 0 0;
+    --sidebar-foreground: 0.94 0.012 95;
+    --sidebar-primary: 0.78 0.17 78;
+    --sidebar-primary-foreground: 0.1 0 0;
+    --sidebar-accent: 0.18 0 0;
+    --sidebar-accent-foreground: 0.94 0.012 95;
+    --sidebar-border: 0.22 0 0;
+    --sidebar-ring: 0.78 0.17 78;
+
+    /* Custom design tokens */
+    --gold: 0.78 0.17 78;
+    --gold-dim: 0.65 0.14 78;
+    --surface: 0.14 0 0;
+    --surface-raised: 0.18 0 0;
+    --ink: 0.1 0 0;
+    --off-white: 0.94 0.012 95;
+    --mid-gray: 0.45 0.008 95;
+  }
+
+  * {
+    @apply border-border;
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: "General Sans", sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    background-color: oklch(0.1 0 0);
+  }
+
+  ::selection {
+    background-color: oklch(0.78 0.17 78 / 30%);
+    color: oklch(0.94 0.012 95);
+  }
+
+  :focus-visible {
+    outline: 2px solid oklch(var(--gold));
+    outline-offset: 2px;
+  }
+}
+
+@layer utilities {
+  .font-display {
+    font-family: "Cabinet Grotesk", sans-serif;
+  }
+
+  .text-gold {
+    color: oklch(var(--gold));
+  }
+
+  .bg-gold {
+    background-color: oklch(var(--gold));
+  }
+
+  .border-gold {
+    border-color: oklch(var(--gold));
+  }
+
+  /* Noise texture overlay */
+  .noise-overlay::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    mix-blend-mode: overlay;
+    opacity: 0.35;
+  }
+
+  /* Marquee animation */
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  .animate-marquee {
+    animation: marquee 30s linear infinite;
+  }
+
+  /* Subtle grain */
+  .grain {
+    position: relative;
+  }
+  .grain::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='0.06'/%3E%3C/svg%3E");
+    pointer-events: none;
+    opacity: 0.5;
+    mix-blend-mode: soft-light;
+    z-index: 0;
+  }
+}
